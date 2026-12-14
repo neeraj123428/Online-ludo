@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Ludo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div>
+        <p class="eyebrow">MULTIPLAYER BOARD GAME</p>
+        <h1>🎲 Online Ludo</h1>
+      </div>
+      <span class="online-pill"><i></i> Live rooms</span>
+    </header>
+
+    <section id="lobby" class="panel lobby">
+      <h2>Play with friends</h2>
+      <p class="muted">Create a room and share its code, or join a friend's room.</p>
+      <label for="playerName">Your name</label>
+      <input id="playerName" maxlength="18" placeholder="Enter your name" value="Player">
+      <div class="lobby-actions">
+        <button id="createBtn" class="primary">Create room</button>
+        <div class="join-row">
+          <input id="roomCodeInput" maxlength="6" placeholder="ROOM CODE">
+          <button id="joinBtn" class="secondary">Join</button>
+        </div>
+      </div>
+      <p id="lobbyError" class="error" role="alert"></p>
+    </section>
+
+    <section id="game" class="game-layout hidden">
+      <div class="game-main">
+        <div class="panel game-top">
+          <div>
+            <span class="muted small">ROOM CODE</span>
+            <div class="room-code-line"><strong id="roomCode">------</strong><button id="copyBtn" class="tiny">Copy</button></div>
+          </div>
+          <button id="startBtn" class="primary">Start game</button>
+        </div>
+        <div class="board-wrap panel">
+          <div id="board" class="board" aria-label="Ludo board"></div>
+        </div>
+        <div class="panel controls">
+          <div class="dice-box">
+            <div id="dice" class="dice">—</div>
+            <button id="rollBtn" class="primary">Roll dice</button>
+          </div>
+          <div class="status">
+            <strong id="statusTitle">Waiting for players</strong>
+            <p id="statusMessage" class="muted">Share the room code with your friends.</p>
+          </div>
+        </div>
+      </div>
+      <aside class="panel sidebar">
+        <h3>Players</h3>
+        <div id="playersList"></div>
+        <hr>
+        <h3>How to play</h3>
+        <ul class="rules">
+          <li>Roll a 6 to bring a token out of the yard.</li>
+          <li>Choose a token to move by the dice number.</li>
+          <li>Land on an opponent to send them back to their yard.</li>
+          <li>Safe squares cannot be used for captures.</li>
+          <li>Reach the center with all 4 tokens to win.</li>
+          <li>Exact count is required to finish.</li>
+        </ul>
+        <p class="small muted">2–4 players · Shared room code</p>
+      </aside>
+    </section>
+  </main>
+  <div id="toast" class="toast" aria-live="polite"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
